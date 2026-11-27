@@ -1,55 +1,12 @@
-HỆ THỐNG GỢI Ý SẢN PHẨM ỨNG DỤNG GRAPH NEURAL NETWORK (GNN)
+# Hướng 3 — Ứng dụng GNN để học biểu diễn quan hệ trên đồ thị
 
-1. Giới thiệu
+**Người thực hiện:** Giảng Nguyên (Member 3)  
+**Thời điểm tổng hợp:** 27/11/2026  
 
-Dự án nghiên cứu và ứng dụng mạng nơ-ron đồ thị (Graph Neural Network – GNN) trong hệ thống gợi ý sản phẩm dựa trên dữ liệu tương tác giữa người dùng và sản phẩm (User–Item).
+## Mục tiêu
+Ứng dụng **Graph Neural Network (GNN)** để học biểu diễn quan hệ trên đồ thị tri thức (Knowledge Graph), hướng đến khắc phục các hạn chế còn lại của **Hướng 2** — cụ thể là nâng cao chất lượng gợi ý Top-K, mở rộng **Catalog Coverage** và giảm **Fallback** khi khai thác dữ liệu tương tác **User–Item** thực tế.
 
-2. Mục tiêu
-
-* Xây dựng đồ thị tương tác User–Item.
-* Học biểu diễn người dùng và sản phẩm bằng GNN.
-* Tạo danh sách gợi ý sản phẩm Top-K.
-* Cải thiện chất lượng gợi ý và độ bao phủ danh mục sản phẩm.
-* Giảm tỷ lệ sử dụng gợi ý dự phòng (Fallback).
-* So sánh hiệu quả với mô hình Hướng 2.
-
-3. Phương pháp thực hiện
-
-1. Tiền xử lý dữ liệu tương tác User–Item.
-2. Xây dựng đồ thị người dùng – sản phẩm.
-3. Áp dụng mô hình LightGCN để học biểu diễn trên đồ thị.
-4. Dự đoán mức độ phù hợp giữa người dùng và sản phẩm.
-5. Sinh danh sách gợi ý Top-5 và Top-10.
-6. Đánh giá và so sánh kết quả thực nghiệm.
-
-4. Các chỉ số đánh giá
-
-* Precision@K: Độ chính xác của danh sách gợi ý.
-* Recall@K: Khả năng tìm lại sản phẩm phù hợp.
-* NDCG@K: Chất lượng thứ hạng gợi ý.
-* Catalog Coverage: Độ bao phủ danh mục sản phẩm.
-* Fallback Rate: Tỷ lệ sử dụng gợi ý dự phòng.
-
-5. Cấu trúc dự án
-
-* data/: Dữ liệu đầu vào.
-* notebooks/: Notebook triển khai GNN.
-* predictions/: Kết quả dự đoán Top-K.
-* evaluation/: Kết quả đánh giá mô hình.
-* visualizations/: Biểu đồ và kết quả so sánh.
-
-6. Công nghệ sử dụng
-
-* Python
-* Pandas, NumPy
-* PyTorch
-* PyTorch Geometric
-* Matplotlib
-
-7. Kết quả hướng đến
-
-Đánh giá khả năng ứng dụng GNN trong hệ thống gợi ý sản phẩm, tập trung vào cải thiện chất lượng gợi ý Top-K, tăng độ bao phủ danh mục và giảm tỷ lệ Fallback so với Hướng 2.
-
-8. Định hướng nghiên cứu
-
-Hướng 3 kế thừa dữ liệu và kết quả từ Hướng 2, đồng thời ứng dụng GNN để học biểu diễn quan hệ trên đồ thị, hướng đến khắc phục những hạn chế còn tồn tại của hệ thống gợi ý trước đó.
+## Hiện trạng & Các điểm cần hoàn thiện
+* **Kế thừa dữ liệu:** Hiện mới thử nghiệm trên tập con **30 sản phẩm** từ file Excel và hồ sơ suy ra từ Hướng 2, chưa sử dụng đầy đủ dữ liệu tương tác **User–Item** thực tế. Cần mở rộng pipeline để nạp đầy đủ tương tác thực tế nhằm đảm bảo tính đồng bộ dữ liệu với Hướng 2.
+* **Khoảng trống so với Hướng 2:** Mô hình hiện tại mới dừng ở bài toán dự đoán liên kết (**Link Prediction**), chưa xuất danh sách gợi ý **Top-K** hoàn chỉnh để kiểm chứng trực tiếp khả năng cải thiện chất lượng gợi ý, tăng **Catalog Coverage** hoặc giảm tỷ lệ **Fallback**.
+* **Cơ sở đánh giá đối chứng:** Hướng 2 đánh giá gợi ý bằng **Precision, Recall, NDCG,
