@@ -1,49 +1,55 @@
-# Direction 3 – Graph Neural Network (GNN)
+HỆ THỐNG GỢI Ý SẢN PHẨM ỨNG DỤNG GRAPH NEURAL NETWORK (GNN)
 
-Dự án triển khai thử nghiệm GNN trên Knowledge Graph cho bài toán gợi ý sản phẩm.
+1. Giới thiệu
 
-## Cấu trúc thư mục
+Dự án nghiên cứu và ứng dụng mạng nơ-ron đồ thị (Graph Neural Network – GNN) trong hệ thống gợi ý sản phẩm dựa trên dữ liệu tương tác giữa người dùng và sản phẩm (User–Item).
 
-```text
-Direction3_GNN/
-├── data/
-│   ├── All_Beauty_Cleaned_Merged_GitHub.xlsx
-│   └── Direction2_KG_Predictions.csv
-├── notebooks/
-│   └── Direction3_GNN.ipynb
-├── src/
-│   └── __init__.py
-├── results/
-│   └── GHI_CHU_PHUONG_PHAP.txt
-├── requirements.txt
-└── README.md
-```
+2. Mục tiêu
 
-## Quy trình thực hiện
+* Xây dựng đồ thị tương tác User–Item.
+* Học biểu diễn người dùng và sản phẩm bằng GNN.
+* Tạo danh sách gợi ý sản phẩm Top-K.
+* Cải thiện chất lượng gợi ý và độ bao phủ danh mục sản phẩm.
+* Giảm tỷ lệ sử dụng gợi ý dự phòng (Fallback).
+* So sánh hiệu quả với mô hình Hướng 2.
 
-1. Đọc dữ liệu sản phẩm và kết quả Knowledge Graph từ Hướng 2.
-2. Xây dựng đồ thị gồm sản phẩm, thương hiệu, danh mục và các quan hệ.
-3. Huấn luyện mô hình R-GCN kết hợp DistMult.
-4. Đánh giá Link Prediction bằng MRR và Hits@10.
-5. Sinh danh sách Top-K thử nghiệm và lưu kết quả.
+3. Phương pháp thực hiện
 
-## Chạy trên Google Colab bằng iPhone
+1. Tiền xử lý dữ liệu tương tác User–Item.
+2. Xây dựng đồ thị người dùng – sản phẩm.
+3. Áp dụng mô hình LightGCN để học biểu diễn trên đồ thị.
+4. Dự đoán mức độ phù hợp giữa người dùng và sản phẩm.
+5. Sinh danh sách gợi ý Top-5 và Top-10.
+6. Đánh giá và so sánh kết quả thực nghiệm.
 
-1. Mở notebook trong thư mục `notebooks` bằng Google Colab.
-2. Chạy lần lượt các cell từ trên xuống.
-3. Khi được yêu cầu, tải lên hai tệp trong thư mục `data`.
-4. Tải các tệp kết quả được notebook tạo ra.
+4. Các chỉ số đánh giá
 
-## Lưu ý về dữ liệu và đánh giá
+* Precision@K: Độ chính xác của danh sách gợi ý.
+* Recall@K: Khả năng tìm lại sản phẩm phù hợp.
+* NDCG@K: Chất lượng thứ hạng gợi ý.
+* Catalog Coverage: Độ bao phủ danh mục sản phẩm.
+* Fallback Rate: Tỷ lệ sử dụng gợi ý dự phòng.
 
-Bộ dữ liệu hiện có gồm thông tin sản phẩm và các dự đoán từ Hướng 2, chưa có lịch sử tương tác User–Item thực tế. Vì vậy, MRR và Hits@10 hiện đánh giá **Link Prediction trên Knowledge Graph**, không phải chất lượng gợi ý Top-K có ground truth.
+5. Cấu trúc dự án
 
-Các hồ sơ sở thích người dùng được suy ra từ metadata của Hướng 2 chỉ phục vụ thử nghiệm minh họa. Không kết luận mô hình cải thiện Precision, Recall, NDCG, Catalog Coverage hoặc Fallback khi chưa có tập tương tác thực tế và phép chia train/test phù hợp.
+* data/: Dữ liệu đầu vào.
+* notebooks/: Notebook triển khai GNN.
+* predictions/: Kết quả dự đoán Top-K.
+* evaluation/: Kết quả đánh giá mô hình.
+* visualizations/: Biểu đồ và kết quả so sánh.
 
-## Công nghệ
+6. Công nghệ sử dụng
 
-- Python
-- PyTorch
-- PyTorch Geometric
-- Pandas
-- Google Colab
+* Python
+* Pandas, NumPy
+* PyTorch
+* PyTorch Geometric
+* Matplotlib
+
+7. Kết quả hướng đến
+
+Đánh giá khả năng ứng dụng GNN trong hệ thống gợi ý sản phẩm, tập trung vào cải thiện chất lượng gợi ý Top-K, tăng độ bao phủ danh mục và giảm tỷ lệ Fallback so với Hướng 2.
+
+8. Định hướng nghiên cứu
+
+Hướng 3 kế thừa dữ liệu và kết quả từ Hướng 2, đồng thời ứng dụng GNN để học biểu diễn quan hệ trên đồ thị, hướng đến khắc phục những hạn chế còn tồn tại của hệ thống gợi ý trước đó.
