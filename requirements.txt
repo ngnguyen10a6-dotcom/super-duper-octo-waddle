@@ -1,0 +1,6 @@
+pandas
+numpy
+torch
+torch-geometric
+openpyxl
+scikit-learn
