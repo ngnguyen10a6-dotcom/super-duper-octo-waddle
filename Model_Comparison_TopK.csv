@@ -1,0 +1,2 @@
+Model,Precision@10,Recall@10,NDCG@10,Catalog_Coverage,Fallback_Rate
+Hướng 3 – LightGCN,0.1,1.0,0.6445324131589439,0.44,0.0
